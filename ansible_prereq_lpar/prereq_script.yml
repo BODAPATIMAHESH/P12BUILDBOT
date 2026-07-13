@@ -1,0 +1,37 @@
+---
+- name: Run script on libcip1
+  hosts: "{{ target_host }}"
+  gather_facts: no
+
+  vars:
+    ansible_ssh_pass: "{{ root_password }}"
+
+  tasks:
+    - name: Wait until host is reachable (ping check)
+      wait_for:
+        host: "{{ inventory_hostname }}"
+        port: 22
+        delay: 0
+        timeout: 60
+      delegate_to: localhost
+
+    - name: Copy script to remote machine
+      copy:
+        src: >-
+          {{
+            '/home/tcbot/ansible_prereq_lpar/prereq_install_aix.sh'
+            if (is_aix | default('no') | lower) in ['yes', 'y']
+            else '/home/tcbot/ansible_prereq_lpar/prereq_install.sh'
+          }}
+        dest: /tmp/prereq_install.sh
+        mode: '0755'
+
+    - name: Run the script on remote LPAR
+      shell: /tmp/prereq_install.sh
+      async: 7200
+      poll: 30
+      environment:
+        user: "{{ ftp_userid }}"
+        ftp_passwd: "{{ ftp_passwd }}"
+        worker_name: "{{ worker_name }}"
+        worker_passwd: "{{ worker_passwd }}"

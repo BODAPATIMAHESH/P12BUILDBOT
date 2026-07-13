@@ -1,0 +1,26 @@
+[lpar1]
+libcip3.pperf.tadn.ibm.com
+libcip2.pperf.tadn.ibm.com
+libcip1.pperf.tadn.ibm.com
+
+[lpar2]
+ailibperf-lp1.pok.stglabs.ibm.com
+
+# Group vars for lpar1
+[lpar1:vars]
+ansible_connection=ssh
+ansible_user=root
+#ansible_ssh_pass=UniquePsswd1sComing!
+#ansible_ssh_pass=LastXmasIGaveU2Pwds!
+ansible_ssh_pass=1passw0rd
+
+# Group vars for lpar1
+[lpar2:vars]
+ansible_connection=ssh
+ansible_user=root
+ansible_ssh_pass=yeehaw
+
+# Host-specific vars (if libcip1 uses a different password)
+#[ailibperf-lp1.pok.stglabs.ibm.com]
+#ansible_ssh_pass=yeehaw
+
