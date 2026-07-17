@@ -1,0 +1,20 @@
+client_lpars:
+- lpar_name: libcip3
+  lpar_hostname: libcip3.pperf.tadn.ibm.com
+  lpar_ip: 10.48.25.75
+  lpar_gateway: 10.48.24.1
+  lpar_netmask: 255.255.248.0
+  lpar_action: install
+  lpar_proc_mode: ded
+  lpar_st: nvme
+  lpar_os: linuxRHEL-10.0-20250410.6-ppc64le-dvd1.iso
+  lpar_type: client
+  lpar_copies: 1
+  lpar_min_proc: 60
+  lpar_max_proc: 60
+  lpar_des_proc: 60
+  lpar_min_mem: 2000000
+  lpar_max_mem: 2000000
+  lpar_des_mem: 2000000
+  lpar_eth: U78DA.ND0.WZS0CBR-P0-C9
+  lpar_st_io_slots: U78DA.ND0.WZS0CBR-P2-C12

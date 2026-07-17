@@ -1,0 +1,11 @@
+hmc_hostname_ip: perfhmcmai.pperf.tadn.ibm.com
+hmc_ssh_username: hscroot
+hmc_ssh_password: G3tR3ady4W0rldCup!
+power_server: aiblue3bmc
+nim_server: pspnimserver-test.pperf.tadn.ibm.com
+nim_server_ip: 10.48.27.86
+nim_username: root
+nimpassword: BraceUP11iscoming!
+ebmc_hostname_ip: aiblue3bmc.pperf.tadn.ibm.com
+ebmc_ssh_username: service
+ebmc_ssh_password: G3tR3ady4W0rldCup!

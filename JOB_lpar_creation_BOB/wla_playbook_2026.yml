@@ -1,0 +1,71 @@
+- name: Dynamic Playbook
+  hosts: localhost
+  gather_facts: false
+  tasks:
+  - name: Input folder
+    tags: always
+    set_fact:
+      inputs_folder: /home/tcbot/wla_config_dir_2026_05_08_015133
+  - name: Wla git path
+    tags: always
+    set_fact:
+      wla_git_folder: /data/teams/automation/wla-framework-main/workload-automation-framework
+  - name: Test title
+    tags: always
+    set_fact:
+      testName: test
+  - name: Test results path
+    tags: always
+    set_fact:
+      test_results_folder: /tmp
+  - name: IPDS metrics destination default folder
+    tags: always
+    set_fact:
+      ipds_metrics_destination_path_default: /data/teams/automation/metrics/metrics_copied_from_lpar
+  - name: user Email
+    tags: always
+    set_fact:
+      user_email: MAHESH.BODAPATI@ibm.com
+  - name: nectar_output
+    tags: always
+    set_fact:
+      nectar_output: null
+  - name: Before Test
+    tags: always, before_test
+    include_tasks:
+      file: '{{wla_git_folder}}/lib/tasks/common/wla_setup.yml'
+      apply:
+        tags: always, before_test
+  - name: Machine info before run
+    tags: preMachineInfo, provisioning, e2e
+    include_tasks:
+      file: '{{wla_git_folder}}/lib/tasks/hmc/print_lpars_io_slots.yml'
+      apply:
+        tags: preMachineInfo, provisioning, e2e
+  - name: Provision Lpars
+    tags: lparProvisioning, provisioning, e2e
+    include_tasks:
+      file: '{{wla_git_folder}}/lib/tasks/provision/provision_client_lpar.yml'
+      apply:
+        tags: lparProvisioning, provisioning, e2e
+  - name: Provision Lpars
+    tags: lparProvisioning, provisioning, e2e
+    include_tasks:
+      file: '{{wla_git_folder}}/lib/tasks/provision/wait_for_provision_lpars.yml'
+      apply:
+        tags: lparProvisioning, provisioning, e2e
+  - name: Machine info after run
+    tags: postMachineInfo, provisioning, e2e
+    include_tasks:
+      file: '{{wla_git_folder}}/lib/tasks/hmc/print_lpars_io_slots.yml'
+      apply:
+        tags: postMachineInfo, provisioning, e2e
+  - name: Print all variable facts in framework
+    debug:
+      msg: "- cmd line variable wla_git_folder : {{ wla_git_folder }}  - cmd line\
+        \ variable inputs_folder : {{ inputs_folder }}  - from task fact variable\
+        \ lib_tasks : {{ lib_tasks }}  - from task fact variable lib_python : {{ lib_python\
+        \ }}  - from task fact variable lib_shell_scripts : {{ lib_shell_scripts }}\
+        \  - from task fact variable log_file : {{ log_file }}  - from task fact variable\
+        \ nectar_output : {{ nectar_output }} \n"
+    tags: always
